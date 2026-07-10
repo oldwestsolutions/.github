@@ -1,0 +1,22 @@
+name: Sync Org Defaults
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    name: Org Health Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check org repository health
+        run: |
+          echo "OldWest org health check"
+          echo "- Verify all repos have LICENSE"
+          echo "- Verify all repos have SECURITY.md"
+          echo "- Verify branch protection enabled"
+          echo "See oldwest-governance for compliance policy"
